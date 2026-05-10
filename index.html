@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Advanced Writing Test · Week 1 Grammar in Action | Downloadable Answers</title>
+    <style>
+        :root {
+            --deep-blue: #0a1628;
+            --navy: #0f1f3d;
+            --royal-blue: #1a3a6b;
+            --steel-blue: #2c5f9e;
+            --sky-blue: #4a90d9;
+            --light-blue: #7ab8f5;
+            --ice-blue: #b8d9f8;
+            --white: #ffffff;
+            --off-white: #f0f5fb;
+            --pale-blue: #e2edf9;
+            --accent-glow: #5ba0f5;
+            --gold: #d4a853;
+            --download-green: #27ae60;
+            --card-shadow: 0 4px 24px rgba(15, 31, 61, 0.08);
+            --card-hover-shadow: 0 12px 36px rgba(15, 31, 61, 0.14);
+            --text-dark: #0a1628;
+            --text-mid: #1a3a6b;
+            --text-light: #4a6a9a;
+            --section-accent: #1a3a6b;
+            --textarea-bg: #fafcfe;
+            --textarea-border: #c8d8ed;
+            --textarea-focus: #4a90d9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Georgia', 'Palatino Linotype', 'Book Antiqua', 'Palatino', serif;
+            background: linear-gradient(155deg, #e9f1fb 0%, #f4f8fd 20%, #ffffff 45%, #eef4fa 70%, #d9e6f3 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-shape {
+            position: absolute;
+            opacity: 0.045;
+        }
+        .bg-shape.shape1 {
+            top: -90px;
+            right: -50px;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, #1a3a6b 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .bg-shape.shape2 {
+            bottom: -110px;
+            left: -70px;
+            width: 580px;
+            height: 580px;
+            background: radial-gradient(circle, #2c5f9e 0%, transparent 68%);
+            border-radius: 50%;
+        }
+        .bg-shape.shape3 {
+            top: 50%;
+            left: 50%;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, #4a90d9 0%, transparent 65%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 24px 40px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0a1628 0%, #0f1f3d 30%, #1a3a6b 60%, #0f1f3d 100%);
+            color: var(--white);
+            padding: 28px 36px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(10, 22, 40, 0.30);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -50px;
+            width: 230px;
+            height: 230px;
+            background: radial-gradient(circle, rgba(74, 144, 217, 0.28) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .header-content h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            position: relative;
+            z-index: 2;
+        }
+        .header-content .subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.4px;
+            margin-top: 4px;
+            position: relative;
+            z-index: 2;
+        }
+        .header-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            white-space: nowrap;
+        }
+
+        /* Download bar */
+        .download-bar {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--download-green);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .download-bar .info-text {
+            font-size: 0.93rem;
+            color: #1a3a6b;
+            flex: 1;
+            min-width: 220px;
+        }
+        .download-bar .info-text strong {
+            color: #0a1628;
+        }
+        .btn-download {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 28px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            box-shadow: 0 6px 22px rgba(39, 174, 96, 0.28);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border: 2px solid rgba(255, 255, 255, 0.20);
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.38);
+            background: linear-gradient(135deg, #219a52, #27ae60);
+        }
+        .btn-download:active {
+            transform: scale(0.97);
+        }
+        .btn-download-small {
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-download-small:hover {
+            background: #219a52;
+            transform: translateY(-1px);
+        }
+
+        /* Grading note */
+        .grading-note {
+            background: #fff;
+            border-left: 5px solid var(--gold);
+            padding: 16px 22px;
+            border-radius: 0 14px 14px 0;
+            margin-bottom: 22px;
+            box-shadow: var(--card-shadow);
+            font-size: 0.93rem;
+            color: #1a3a6b;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border: 1px solid rgba(212, 168, 83, 0.25);
+        }
+        .grading-note .icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        .grading-note strong {
+            color: #b8861e;
+        }
+
+        /* Task cards */
+        .task-card {
+            background: var(--white);
+            border-radius: 18px;
+            margin-bottom: 28px;
+            padding: 28px 32px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(26, 58, 107, 0.06);
+            transition: all 0.3s ease;
+        }
+        .task-card:hover {
+            box-shadow: var(--card-hover-shadow);
+            border-color: rgba(74, 144, 217, 0.14);
+        }
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #e8eef6;
+            flex-wrap: wrap;
+        }
+        .task-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0f1f3d, #1a3a6b);
+            color: #fff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .task-title-area {
+            flex: 1;
+            min-width: 200px;
+        }
+        .task-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--section-accent);
+            letter-spacing: 0.3px;
+        }
+        .task-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .task-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .tag-colloc {
+            background: #e0eaf5;
+            color: #1a3a6b;
+        }
+        .tag-discourse {
+            background: #d8e8f8;
+            color: #2c5f9e;
+        }
+        .tag-grammar {
+            background: #d0e4f6;
+            color: #4a90d9;
+        }
+        .tag-genre {
+            background: #e8f0fa;
+            color: #3a7bc8;
+        }
+
+        .prompt-box {
+            background: #f8fafd;
+            border-left: 5px solid #1a3a6b;
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: #1a2a40;
+        }
+        .prompt-box strong {
+            color: #1a3a6b;
+        }
+
+        .features-checklist {
+            background: #eef4fa;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 0.88rem;
+            color: #1a3a6b;
+        }
+        .features-checklist h4 {
+            margin-bottom: 8px;
+            color: #0a1628;
+        }
+        .features-checklist ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .features-checklist li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .features-checklist li::before {
+            content: '▹';
+            color: #1a3a6b;
+            font-weight: bold;
+        }
+
+        /* Answer space */
+        .answer-space {
+            margin-top: 18px;
+            border-top: 2px dashed #d8e2f0;
+            padding-top: 18px;
+        }
+        .answer-space h4 {
+            color: #1a3a6b;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+        .word-goal {
+            display: inline-block;
+            background: #e0eaf5;
+            color: #1a3a6b;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .answer-textarea {
+            width: 100%;
+            min-height: 280px;
+            background: var(--textarea-bg);
+            border: 2px solid var(--textarea-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-family: 'Times New Roman', 'Georgia', 'Palatino Linotype', serif;
+            font-size: 1rem;
+            line-height: 2;
+            color: #1a2a40;
+            resize: vertical;
+            transition: all 0.3s ease;
+            letter-spacing: 0.2px;
+        }
+        .answer-textarea:focus {
+            outline: none;
+            border-color: var(--textarea-focus);
+            box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.10);
+            background: #fff;
+        }
+        .answer-textarea::placeholder {
+            color: #b8c8dc;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+        .word-counter {
+            text-align: right;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+        .word-counter span {
+            font-weight: 700;
+            color: #1a3a6b;
+        }
+        .word-counter.warning span {
+            color: #e74c3c;
+        }
+
+        /* Grading section */
+        .grading-section {
+            background: #fff;
+            border-radius: 18px;
+            padding: 26px 30px;
+            margin-top: 28px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--gold);
+        }
+        .grading-section h3 {
+            color: #1a3a6b;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+        .grading-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+        .grading-table th {
+            background: #0f1f3d;
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+        .grading-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #e8eef6;
+            color: var(--text-mid);
+        }
+        .grading-table input[type="number"] {
+            width: 60px;
+            padding: 6px 10px;
+            border: 1.5px solid #d8e2f0;
+            border-radius: 8px;
+            font-family: 'Times New Roman', serif;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .grading-table input:focus {
+            outline: none;
+            border-color: #4a90d9;
+            box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.08);
+        }
+        .total-score-box {
+            background: #f0f5fb;
+            border-radius: 10px;
+            padding: 14px 18px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1a3a6b;
+        }
+        .tutor-feedback {
+            margin-top: 14px;
+        }
+        .tutor-feedback textarea {
+            width: 100%;
+            min-height: 80px;
+            background: #fafcfe;
+            border: 1.5px solid #d8e2f0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            font-size: 0.9rem;
+            resize: vertical;
+            color: #1a2a40;
+        }
+        .tutor-feedback textarea:focus {
+            outline: none;
+            border-color: #4a90d9;
+            box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.08);
+        }
+
+        .btn-print {
+            background: #1a3a6b;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-family: 'Times New Roman', serif;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            margin-top: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all 0.3s;
+        }
+        .btn-print:hover {
+            background: #2c5f9e;
+            transform: translateY(-1px);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #27ae60;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+            z-index: 999;
+            box-shadow: 0 8px 30px rgba(39, 174, 96, 0.40);
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-4px);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .bg-shapes,
+            .btn-print,
+            .btn-download,
+            .btn-download-small,
+            .download-bar,
+            .toast {
+                display: none !important;
+            }
+            .main-container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .task-card,
+            .grading-section,
+            .grading-note {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .answer-textarea {
+                border: 1px solid #999;
+                background: #fff;
+                min-height: 200px;
+            }
+            .header {
+                background: #1a3a6b !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            @page {
+                margin: 1.5cm;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .task-card {
+                padding: 18px 16px;
+            }
+            .header-content h1 {
+                font-size: 1.4rem;
+            }
+            .answer-textarea {
+                min-height: 220px;
+                font-size: 0.9rem;
+            }
+            .download-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .grading-table input[type="number"] {
+                width: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="bg-shape shape1"></div>
+        <div class="bg-shape shape2"></div>
+        <div class="bg-shape shape3"></div>
+    </div>
+
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>✍️ C1 Advanced Writing Test Paper</h1>
+                <p class="subtitle">Week 1 Consolidation · Collocations, Discourse Markers & Advanced Grammar in Action</p>
+                <div class="header-badges">
+                    <span class="badge">Task 1: Discursive Essay</span>
+                    <span class="badge">Task 2: Formal Report</span>
+                    <span class="badge">Task 3: Formal Letter</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Bar -->
+        <div class="download-bar">
+            <div class="info-text">
+                <strong>📥 Download Your Answers:</strong> Complete the three writing tasks below. When finished, click the button to download a <strong>Word (.doc) file</strong> containing all your answers, the prompts, and the grading rubric for your tutor.
+            </div>
+            <button class="btn-download" onclick="downloadWordDocument()" title="Download all answers as a Word document">
+                📄 Download Answers as Word
+            </button>
+        </div>
+
+        <!-- Grading Note -->
+        <div class="grading-note">
+            <span class="icon">📝</span>
+            <div>
+                <strong>Manual Grading:</strong> This writing test will be graded by your tutor. Complete all three tasks in the answer spaces, then <strong>download the Word document</strong> and share it with your tutor. Alternatively, <strong>print this page</strong> directly. The word counters are a guide — aim for the target range indicated for each task.
+            </div>
+        </div>
+
+        <!-- ==================== TASK 1 ==================== -->
+        <div class="task-card" id="task1">
+            <div class="task-header">
+                <div class="task-number">1</div>
+                <div class="task-title-area">
+                    <div class="task-title">Discursive Essay</div>
+                    <div class="task-subtitle">Compulsory task · 250–280 words</div>
+                    <div class="task-tags">
+                        <span class="tag tag-colloc">Collocations</span>
+                        <span class="tag tag-discourse">Discourse Markers</span>
+                        <span class="tag tag-grammar">Conditionals & Inversion</span>
+                    </div>
+                </div>
+                <button class="btn-download-small" onclick="downloadSingleTask(1)" title="Download just this task">📥 Task 1</button>
+            </div>
+            <div class="prompt-box">
+                <p><strong>Prompt:</strong> "Governments should invest more in artificial intelligence research than in traditional education."</p>
+                <p><strong>Write an essay</strong> discussing <strong>both sides</strong> of this argument and give your own opinion. Support your points with reasons and examples.</p>
+                <p><strong>You must:</strong></p>
+                <ul style="margin-left:20px;">
+                    <li>Use at least <strong>8 different collocations</strong> from the Academic Collocations List (e.g., <em>play a role, draw a conclusion, raise awareness, address an issue</em>).</li>
+                    <li>Incorporate a range of <strong>discourse markers</strong> (contrast, cause‑effect, addition, example).</li>
+                    <li>Include at least <strong>one mixed conditional</strong> and <strong>one inverted structure</strong> (e.g., <em>Not only... but also...; Hardly had... when...</em>).</li>
+                </ul>
+            </div>
+            <div class="features-checklist">
+                <h4>📋 Success Criteria – to achieve C1 level:</h4>
+                <ul>
+                    <li>Collocations used naturally and accurately (aim for 8+)</li>
+                    <li>Logical paragraphing with clear topic sentences</li>
+                    <li>Variety of linking words: contrast, consequence, addition</li>
+                    <li>At least one third/mixed conditional</li>
+                    <li>At least one inversion</li>
+                    <li>Formal, academic register throughout</li>
+                </ul>
+            </div>
+            <div class="answer-space">
+                <h4>Your Answer <span class="word-goal">Target: 250–280 words</span></h4>
+                <textarea class="answer-textarea" id="task1Answer" placeholder="Start writing your discursive essay here...
+
+Paragraph 1: Introduction
+Paragraph 2: Arguments in favour of AI investment
+Paragraph 3: Arguments in favour of traditional education
+Paragraph 4: Your opinion & conclusion" oninput="countWords('task1Answer', 'task1Counter', 250, 280)"></textarea>
+                <div class="word-counter" id="task1Counter">Word count: <span>0</span></div>
+            </div>
+        </div>
+
+        <!-- ==================== TASK 2 ==================== -->
+        <div class="task-card" id="task2">
+            <div class="task-header">
+                <div class="task-number">2</div>
+                <div class="task-title-area">
+                    <div class="task-title">Formal Report</div>
+                    <div class="task-subtitle">Report for a committee · 220–260 words</div>
+                    <div class="task-tags">
+                        <span class="tag tag-colloc">Collocations</span>
+                        <span class="tag tag-grammar">Passive & Relative Clauses</span>
+                        <span class="tag tag-genre">Report Structure</span>
+                    </div>
+                </div>
+                <button class="btn-download-small" onclick="downloadSingleTask(2)" title="Download just this task">📥 Task 2</button>
+            </div>
+            <div class="prompt-box">
+                <p><strong>Scenario:</strong> Your university is concerned about student well‑being and has asked you to write a <strong>report</strong> for the Student Services Committee.</p>
+                <p><strong>In your report:</strong></p>
+                <ul style="margin-left:20px;">
+                    <li>Outline the <strong>main well‑being challenges</strong> students currently face.</li>
+                    <li>Evaluate the <strong>effectiveness of existing support services</strong>.</li>
+                    <li>Recommend <strong>two practical improvements</strong>, justifying each one.</li>
+                </ul>
+                <p><strong>You must:</strong> use appropriate report headings (e.g., <em>Introduction, Findings, Recommendations</em>), at least <strong>6 collocations</strong> (e.g., <em>meet a need, address concerns, play a key role, take steps</em>), <strong>passive voice</strong> where suitable, and <strong>relative clauses</strong> to add detail.</p>
+            </div>
+            <div class="features-checklist">
+                <h4>📋 Success Criteria – to achieve C1 level:</h4>
+                <ul>
+                    <li>Clear report format with headings and numbered points</li>
+                    <li>Collocations integrated seamlessly (minimum 6)</li>
+                    <li>Passive constructions for impersonal, formal tone</li>
+                    <li>Relative clauses for detail (defining & non‑defining)</li>
+                    <li>Cohesive devices linking findings to recommendations</li>
+                    <li>Formal, objective language; no contractions</li>
+                </ul>
+            </div>
+            <div class="answer-space">
+                <h4>Your Answer <span class="word-goal">Target: 220–260 words</span></h4>
+                <textarea class="answer-textarea" id="task2Answer" placeholder="Start writing your formal report here...
+
+Introduction
+
+Findings
+  - Challenge 1: ...
+  - Challenge 2: ...
+  - Current services: ...
+
+Recommendations
+  1. ...
+  2. ...
+
+Conclusion" oninput="countWords('task2Answer', 'task2Counter', 220, 260)"></textarea>
+                <div class="word-counter" id="task2Counter">Word count: <span>0</span></div>
+            </div>
+        </div>
+
+        <!-- ==================== TASK 3 ==================== -->
+        <div class="task-card" id="task3">
+            <div class="task-header">
+                <div class="task-number">3</div>
+                <div class="task-title-area">
+                    <div class="task-title">Formal Letter</div>
+                    <div class="task-subtitle">Letter of application or complaint · 200–230 words</div>
+                    <div class="task-tags">
+                        <span class="tag tag-colloc">Collocations</span>
+                        <span class="tag tag-grammar">Modal Perfects & Verb Patterns</span>
+                        <span class="tag tag-genre">Formal Register</span>
+                    </div>
+                </div>
+                <button class="btn-download-small" onclick="downloadSingleTask(3)" title="Download just this task">📥 Task 3</button>
+            </div>
+            <div class="prompt-box">
+                <p><strong>Scenario (choose one):</strong></p>
+                <p><strong>A.</strong> You are applying for a prestigious summer internship at a research institute. Write a formal letter of application, highlighting your skills and motivation.</p>
+                <p><strong>B.</strong> You recently attended a study‑abroad programme that did not match the description. Write a formal letter of complaint to the organisers, detailing the issues and suggesting how they should compensate you.</p>
+                <p><strong>You must:</strong></p>
+                <ul style="margin-left:20px;">
+                    <li>Use at least <strong>7 collocations</strong> (e.g., <em>take advantage of, express disappointment, make a complaint, offer an apology</em>).</li>
+                    <li>Include <strong>modal perfects</strong> to express past possibility or regret (<em>should have, could have, might have</em>).</li>
+                    <li>Demonstrate control of <strong>verb patterns</strong> (gerund vs infinitive) correctly.</li>
+                    <li>Maintain an appropriate formal register and letter layout.</li>
+                </ul>
+            </div>
+            <div class="features-checklist">
+                <h4>📋 Success Criteria – to achieve C1 level:</h4>
+                <ul>
+                    <li>Correct letter format (salutation, body, closing)</li>
+                    <li>Collocations used naturally (minimum 7)</li>
+                    <li>At least two modal perfects (<em>could have, should have</em>)</li>
+                    <li>Verb patterns accurate</li>
+                    <li>Range of discourse markers</li>
+                    <li>Tone consistent: formal, polite but firm</li>
+                </ul>
+            </div>
+            <div class="answer-space">
+                <h4>Your Answer <span class="word-goal">Target: 200–230 words</span></h4>
+                <textarea class="answer-textarea" id="task3Answer" placeholder="Start writing your formal letter here...
+
+Your address
+Date
+
+Recipient's address
+
+Dear [Title] [Surname],
+
+Paragraph 1: Purpose of letter
+Paragraph 2: Details / supporting points
+Paragraph 3: Closing & call to action
+
+Yours sincerely / faithfully,
+[Your name]" oninput="countWords('task3Answer', 'task3Counter', 200, 230)"></textarea>
+                <div class="word-counter" id="task3Counter">Word count: <span>0</span></div>
+            </div>
+        </div>
+
+        <!-- ==================== MANUAL GRADING SECTION ==================== -->
+        <div class="grading-section" id="gradingSection">
+            <h3>📋 Tutor Grading Rubric (Manual)</h3>
+            <p style="color:#4a6a9a;margin-bottom:16px;font-size:0.9rem;">Use the criteria below to assess each task. Award a score out of 5 for each category, then calculate the total. Refer to the CEFR C1 descriptors for guidance.</p>
+            <table class="grading-table">
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Communicative Achievement<br><span style="font-weight:400;font-size:0.75rem;">(Genre, register, purpose)</span></th>
+                        <th>Organisation<br><span style="font-weight:400;font-size:0.75rem;">(Cohesion, paragraphs, structure)</span></th>
+                        <th>Language<br><span style="font-weight:400;font-size:0.75rem;">(Collocations, grammar, range)</span></th>
+                        <th>Task Total<br><span style="font-weight:400;font-size:0.75rem;">(/15)</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Task 1:</strong> Discursive Essay</td>
+                        <td><input type="number" id="t1_ca" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><input type="number" id="t1_org" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><input type="number" id="t1_lang" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><strong><span id="t1_total">—</span> /15</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Task 2:</strong> Formal Report</td>
+                        <td><input type="number" id="t2_ca" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><input type="number" id="t2_org" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><input type="number" id="t2_lang" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><strong><span id="t2_total">—</span> /15</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Task 3:</strong> Formal Letter</td>
+                        <td><input type="number" id="t3_ca" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><input type="number" id="t3_org" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><input type="number" id="t3_lang" min="0" max="5" placeholder="/5"> /5</td>
+                        <td><strong><span id="t3_total">—</span> /15</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="total-score-box">
+                Overall Writing Score: <span id="overallTotal">—</span> /45 &nbsp;|&nbsp;
+                Percentage: <span id="overallPct">—</span>% &nbsp;|&nbsp;
+                CEFR Estimate: <span id="cefrEstimate">—</span>
+            </div>
+            <div class="tutor-feedback">
+                <label for="tutorFeedback" style="font-weight:600;color:#1a3a6b;display:block;margin-bottom:4px;">Tutor Feedback (optional):</label>
+                <textarea id="tutorFeedback" placeholder="Enter overall feedback for the student here..."></textarea>
+            </div>
+            <p style="font-size:0.82rem;color:#4a6a9a;margin-top:8px;text-align:center;">Update any score field above — the totals will recalculate automatically.</p>
+        </div>
+
+        <div style="text-align:center; margin-top:12px; color:#4a6a9a; font-size:0.9rem;">
+            <p>Proofread your answers for collocation accuracy, cohesion, and advanced grammar before downloading.</p>
+        </div>
+        <button class="btn-print" onclick="window.print()">🖨️ Print Writing Test Paper</button>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">✅ Word document downloaded successfully!</div>
+
+    <script>
+        // ========== WORD COUNTER ==========
+        function countWords(textareaId, counterId, min, max) {
+            const textarea = document.getElementById(textareaId);
+            const counterSpan = document.querySelector(`#${counterId} span`);
+            const counterDiv = document.getElementById(counterId);
+            const text = textarea.value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+            counterSpan.textContent = words;
+            if (words > 0 && (words < min || words > max)) {
+                counterDiv.classList.add('warning');
+            } else {
+                counterDiv.classList.remove('warning');
+            }
+        }
+
+        // ========== GRADING CALCULATOR ==========
+        function updateTotals() {
+            const tasks = [
+                { ca: 't1_ca', org: 't1_org', lang: 't1_lang', total: 't1_total' },
+                { ca: 't2_ca', org: 't2_org', lang: 't2_lang', total: 't2_total' },
+                { ca: 't3_ca', org: 't3_org', lang: 't3_lang', total: 't3_total' }
+            ];
+            let overall = 0;
+            let scoredTasks = 0;
+            tasks.forEach(t => {
+                const ca = parseInt(document.getElementById(t.ca).value) || 0;
+                const org = parseInt(document.getElementById(t.org).value) || 0;
+                const lang = parseInt(document.getElementById(t.lang).value) || 0;
+                const taskTotal = ca + org + lang;
+                document.getElementById(t.total).textContent = taskTotal;
+                if (ca > 0 || org > 0 || lang > 0) {
+                    overall += taskTotal;
+                    scoredTasks++;
+                }
+            });
+            const maxPossible = 45;
+            document.getElementById('overallTotal').textContent = overall;
+            if (scoredTasks > 0) {
+                const pct = Math.round((overall / maxPossible) * 100);
+                document.getElementById('overallPct').textContent = pct;
+                let cefr = '—';
+                if (pct >= 80) cefr = 'C1+ (High Pass)';
+                else if (pct >= 65) cefr = 'C1 (Pass)';
+                else if (pct >= 50) cefr = 'B2+ (Borderline)';
+                else cefr = 'B2 or below – further study recommended';
+                document.getElementById('cefrEstimate').textContent = cefr;
+            } else {
+                document.getElementById('overallPct').textContent = '—';
+                document.getElementById('cefrEstimate').textContent = '—';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const scoreInputs = document.querySelectorAll('.grading-table input[type="number"]');
+            scoreInputs.forEach(input => {
+                input.addEventListener('input', updateTotals);
+            });
+            updateTotals();
+        });
+
+        // ========== TOAST NOTIFICATION ==========
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // ========== BUILD WORD DOCUMENT HTML ==========
+        function getTaskPrompt(taskNum) {
+            if (taskNum === 1) {
+                return `<p><strong>Prompt:</strong> "Governments should invest more in artificial intelligence research than in traditional education."</p>
+                <p><strong>Write an essay</strong> discussing <strong>both sides</strong> of this argument and give your own opinion. Support your points with reasons and examples.</p>
+                <p><strong>Requirements:</strong> Use at least 8 different collocations, a range of discourse markers, at least one mixed conditional, and one inverted structure.</p>`;
+            } else if (taskNum === 2) {
+                return `<p><strong>Scenario:</strong> Your university is concerned about student well‑being and has asked you to write a <strong>report</strong> for the Student Services Committee.</p>
+                <p><strong>In your report:</strong> Outline the main well‑being challenges students currently face. Evaluate the effectiveness of existing support services. Recommend two practical improvements, justifying each one.</p>
+                <p><strong>Requirements:</strong> Use appropriate report headings, at least 6 collocations, passive voice where suitable, and relative clauses to add detail.</p>`;
+            } else {
+                return `<p><strong>Scenario (choose one):</strong></p>
+                <p><strong>A.</strong> You are applying for a prestigious summer internship at a research institute. Write a formal letter of application.</p>
+                <p><strong>B.</strong> You recently attended a study‑abroad programme that did not match the description. Write a formal letter of complaint.</p>
+                <p><strong>Requirements:</strong> Use at least 7 collocations, modal perfects (should have, could have, might have), demonstrate control of verb patterns, and maintain a formal register.</p>`;
+            }
+        }
+
+        function getTaskTitle(taskNum) {
+            if (taskNum === 1) return 'Task 1: Discursive Essay (250–280 words)';
+            if (taskNum === 2) return 'Task 2: Formal Report (220–260 words)';
+            return 'Task 3: Formal Letter (200–230 words)';
+        }
+
+        function getAnswerForTask(taskNum) {
+            const id = 'task' + taskNum + 'Answer';
+            const textarea = document.getElementById(id);
+            return textarea ? textarea.value.trim() : '';
+        }
+
+        function getWordCountForTask(taskNum) {
+            const answer = getAnswerForTask(taskNum);
+            return answer === '' ? 0 : answer.split(/\s+/).length;
+        }
+
+        function buildWordHTML() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+            // Gather answers
+            const answers = [];
+            for (let t = 1; t <= 3; t++) {
+                answers.push({
+                    taskNum: t,
+                    title: getTaskTitle(t),
+                    prompt: getTaskPrompt(t),
+                    answer: getAnswerForTask(t),
+                    wordCount: getWordCountForTask(t)
+                });
+            }
+
+            // Gather grading data
+            const gradingData = [];
+            const taskLabels = ['Discursive Essay', 'Formal Report', 'Formal Letter'];
+            for (let t = 1; t <= 3; t++) {
+                const ca = document.getElementById('t' + t + '_ca')?.value || '';
+                const org = document.getElementById('t' + t + '_org')?.value || '';
+                const lang = document.getElementById('t' + t + '_lang')?.value || '';
+                const totalEl = document.getElementById('t' + t + '_total')?.textContent || '—';
+                gradingData.push({ label: taskLabels[t - 1], ca, org, lang, total: totalEl });
+            }
+            const overallTotal = document.getElementById('overallTotal')?.textContent || '—';
+            const overallPct = document.getElementById('overallPct')?.textContent || '—';
+            const cefrEstimate = document.getElementById('cefrEstimate')?.textContent || '—';
+            const tutorFeedback = document.getElementById('tutorFeedback')?.value.trim() || '';
+
+            // Build the Word HTML
+            return `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+            <head><meta charset="UTF-8"><title>C1 Writing Test Answers</title>
+            <style>
+                body{font-family:'Times New Roman',serif;padding:30px;color:#0a1628;line-height:1.7;}
+                h1{color:#1a3a6b;border-bottom:3px solid #1a3a6b;padding-bottom:10px;font-size:1.6rem;}
+                h2{color:#2c5f9e;font-size:1.3rem;margin-top:28px;border-bottom:2px solid #d8e2f0;padding-bottom:6px;}
+                h3{color:#1a3a6b;font-size:1.1rem;margin-top:20px;}
+                .prompt-box{background:#f8fafd;border-left:4px solid #1a3a6b;padding:12px 16px;margin:10px 0;font-size:0.93rem;}
+                .answer-block{background:#fafcfe;border:1px solid #d8e2f0;padding:14px 18px;margin:10px 0;font-size:0.95rem;line-height:2;white-space:pre-wrap;}
+                .word-count{color:#4a6a9a;font-size:0.85rem;text-align:right;margin-bottom:8px;}
+                table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.9rem;}
+                th,td{border:1px solid #333;padding:8px 10px;text-align:center;}
+                th{background:#0f1f3d;color:#fff;font-weight:600;}
+                .total-row{background:#f0f5fb;font-weight:700;}
+                .feedback-box{background:#fef9f0;border:1px solid #d4a853;padding:12px 16px;margin:12px 0;font-size:0.93rem;}
+                .footer-note{color:#4a6a9a;font-size:0.85rem;margin-top:20px;font-style:italic;}
+                .empty-answer{color:#b8c8dc;font-style:italic;}
+</style></head>
+<body>
+    <h1>📄 C1 Advanced Writing Test — Student Answers</h1>
+    <p><strong>Date:</strong> ${dateStr} at ${timeStr} | <strong>Week 1 Consolidation</strong></p>
+    <p>Collocations · Discourse Markers · Advanced Grammar in Action</p>
+
+    ${answers.map(a => `
+    <h2>${a.title}</h2>
+    <div class="prompt-box">${a.prompt}</div>
+    <div class="word-count">Word count: <strong>${a.wordCount}</strong></div>
+    <div class="answer-block">${a.answer || '<span class="empty-answer">[No answer provided]</span>'}</div>
+    `).join('')}
+
+    <h2>📋 Tutor Grading Rubric</h2>
+    <table>
+        <thead>
+            <tr><th>Task</th><th>Communicative Achievement (/5)</th><th>Organisation (/5)</th><th>Language (/5)</th><th>Task Total (/15)</th></tr>
+        </thead>
+        <tbody>
+            ${gradingData.map(g => `
+            <tr>
+                <td><strong>${g.label}</strong></td>
+                <td>${g.ca || '—'} /5</td>
+                <td>${g.org || '—'} /5</td>
+                <td>${g.lang || '—'} /5</td>
+                <td><strong>${g.total} /15</strong></td>
+            </tr>`).join('')}
+            <tr class="total-row">
+                <td><strong>OVERALL</strong></td>
+                <td colspan="3">Percentage: <strong>${overallPct}%</strong> | CEFR Estimate: <strong>${cefrEstimate}</strong></td>
+                <td><strong>${overallTotal} /45</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    ${tutorFeedback ? `<h3>Tutor Feedback</h3><div class="feedback-box">${tutorFeedback.replace(/\n/g, '<br>')}</div>` : ''}
+    <p class="footer-note">Generated by Cambridge C1 Writing Test System · Week 1 Tutor Plan</p>
+</body></html>`;
+}
+
+function downloadWordDocument() {
+    const wordHTML = buildWordHTML();
+    const blob = new Blob([wordHTML], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const dateStr = new Date().toLocaleDateString('en-GB').replace(/\//g, '-');
+    a.download = 'C1_Writing_Test_Answers_' + dateStr + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('✅ Word document downloaded successfully!');
+}
+
+function downloadSingleTask(taskNum) {
+    const answer = getAnswerForTask(taskNum);
+    const title = getTaskTitle(taskNum);
+    const prompt = getTaskPrompt(taskNum);
+    const wordCount = getWordCountForTask(taskNum);
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const wordHTML = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="UTF-8"><title>${title}</title>
+    <style>
+        body{font-family:'Times New Roman',serif;padding:30px;color:#0a1628;line-height:1.7;}
+        h1{color:#1a3a6b;border-bottom:3px solid #1a3a6b;padding-bottom:10px;}
+        .prompt-box{background:#f8fafd;border-left:4px solid #1a3a6b;padding:12px 16px;margin:10px 0;}
+        .answer-block{background:#fafcfe;border:1px solid #d8e2f0;padding:14px 18px;margin:10px 0;line-height:2;white-space:pre-wrap;}
+        .word-count{color:#4a6a9a;font-size:0.85rem;text-align:right;}
+        .empty-answer{color:#b8c8dc;font-style:italic;}
+</style></head>
+<body>
+    <h1>📄 ${title}</h1>
+    <p><strong>Date:</strong> ${dateStr} | C1 Writing Test · Week 1</p>
+    <div class="prompt-box">${prompt}</div>
+    <div class="word-count">Word count: <strong>${wordCount}</strong></div>
+    <div class="answer-block">${answer || '<span class="empty-answer">[No answer provided]</span>'}</div>
+</body></html>`;
+
+const blob = new Blob([wordHTML], { type: 'application/msword' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+const safeTitle = title.replace(/[^a-zA-Z0-9]/g, '_').substring(0, 30);
+a.download = 'C1_' + safeTitle + '_' + dateStr.replace(/\s/g, '_') + '.doc';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+showToast('✅ Task ' + taskNum + ' downloaded as Word document!');
+}
+</script>
+</body>
+</html>
